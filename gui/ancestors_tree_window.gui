@@ -2,7 +2,8 @@
 {
     type ancestors_tree_card = widget {
         size = { 146 106 }
-        position = { -73 0 }
+        datacontext = "[Scope.Story]"
+        position = "[AncestorsTreePoint( Subtract_CFixedPoint( Story.MakeScope.Var('x').GetValue, '(CFixedPoint)73' ), Story.MakeScope.Var('y').GetValue )]"
         alwaystransparent = yes
 
         background = {
@@ -48,27 +49,32 @@
     }
 
     type ancestors_tree_link = widget {
-        size = { 1 1 }
+        datacontext = "[Scope.Story]"
+        size = "[AncestorsTreePoint( Add_CFixedPoint( Story.MakeScope.Var('link_span').GetValue, '(CFixedPoint)20' ), '(CFixedPoint)46' )]"
+        position = "[AncestorsTreePoint( Story.MakeScope.Var('link_left').GetValue, Add_CFixedPoint( Story.MakeScope.Var('y').GetValue, '(CFixedPoint)96' ) )]"
         alwaystransparent = yes
-        visible = "[Story.MakeScope.Var('edge_x').IsSet]"
+        visible = "[Story.MakeScope.Var('link_span').IsSet]"
 
-        line = {
-            using = Line_DynastyTree
-            width = 3
-            from = { 0 106 }
-            to = { 0 119 }
+        widget = {
+            using = AncestorsTreeStroke
+            widgetanchor = top|hcenter
+            position = "[AncestorsTreePoint( Story.MakeScope.Var('link_start').GetValue, '(CFixedPoint)10' )]"
+            size = "[FloatToCVector2f( AncestorsTreeStrokeWidth, '(float)14' )]"
         }
-        line = {
-            using = Line_DynastyTree
-            width = 3
-            from = { 0 119 }
-            to = "[AncestorsTreePoint( Story.MakeScope.Var('edge_x').GetValue, '(CFixedPoint)119' )]"
+
+        widget = {
+            using = AncestorsTreeStroke
+            widgetanchor = left|vcenter
+            position = { 10 23 }
+            size = "[FloatToCVector2f( FixedPointToFloat( Story.MakeScope.Var('link_span').GetValue ), AncestorsTreeStrokeWidth )]"
+            visible = "[GreaterThan_CFixedPoint( Story.MakeScope.Var('link_span').GetValue, '(CFixedPoint)0' )]"
         }
-        line = {
-            using = Line_DynastyTree
-            width = 3
-            from = "[AncestorsTreePoint( Story.MakeScope.Var('edge_x').GetValue, '(CFixedPoint)119' )]"
-            to = "[AncestorsTreePoint( Story.MakeScope.Var('edge_x').GetValue, '(CFixedPoint)132' )]"
+
+        widget = {
+            using = AncestorsTreeStroke
+            widgetanchor = top|hcenter
+            position = "[AncestorsTreePoint( Story.MakeScope.Var('link_end').GetValue, '(CFixedPoint)22' )]"
+            size = "[FloatToCVector2f( AncestorsTreeStrokeWidth, '(float)14' )]"
         }
     }
 
@@ -79,6 +85,15 @@
         visible = "[GetPlayer.IsValid]"
         onclick = "[GetScriptedGui('ancestors_tree_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'ancestors_tree_subject', CharacterWindow.GetCharacter.MakeScope ).End )]"
         onclick = "[GetVariableSystem.Set('ancestors_tree_open', 'yes')]"
+    }
+}
+
+template AncestorsTreeStroke {
+    alwaystransparent = yes
+
+    background = {
+        texture = "gfx/interface/colors/white.dds"
+        tintcolor = { 0.66 0.57 0.44 1 }
     }
 }
 
@@ -135,32 +150,33 @@ window = {
                     size = { 100% 100% }
                     allow_outside = yes
 
-                    fixedgridbox = {
+                    widget = {
+                        name = "ancestors_tree_content"
+                        datacontext = "[GetPlayer.MakeScope.Var('ancestors_tree_root').Story]"
                         parentanchor = bottom|hcenter
-                        widgetanchor = top|hcenter
-                        position = { 0 -190 }
-                        addcolumn = 1
-                        addrow = 1
-                        datamodel_wrap = 1
-                        datamodel = "[GetPlayer.MakeScope.GetList('ancestors_tree_nodes')]"
+                        position = { 0 -84 }
+                        size = "[AncestorsTreePoint( Story.MakeScope.Var('width').GetValue, Story.MakeScope.Var('canvas_height').GetValue )]"
+                        alwaystransparent = yes
 
-                        item = {
-                            widget = {
-                                size = { 1 1 }
-                                allow_outside = yes
-                                alwaystransparent = yes
-                                datacontext = "[Scope.Story]"
+                        # Connections have their own bounds and can cross the viewport
+                        # even when the card at either end is off screen.
+                        widget = {
+                            size = { 100% 100% }
+                            alwaystransparent = yes
+                            datamodel = "[GetPlayer.MakeScope.GetList('ancestors_tree_nodes')]"
 
-                                widget = {
-                                    size = { 1 1 }
-                                    allow_outside = yes
-                                    alwaystransparent = yes
-                                    # Remove the fixed grid's one-pixel offset per item.
-                                    position = "[AncestorsTreePoint( Story.MakeScope.Var('x').GetValue, Story.MakeScope.Var('canvas_y').GetValue )]"
+                            item = {
+                                ancestors_tree_link = {}
+                            }
+                        }
 
-                                    ancestors_tree_link = {}
-                                    ancestors_tree_card = {}
-                                }
+                        widget = {
+                            size = { 100% 100% }
+                            alwaystransparent = yes
+                            datamodel = "[GetPlayer.MakeScope.GetList('ancestors_tree_nodes')]"
+
+                            item = {
+                                ancestors_tree_card = {}
                             }
                         }
                     }
