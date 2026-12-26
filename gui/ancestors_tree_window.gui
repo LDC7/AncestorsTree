@@ -24,6 +24,7 @@
 
             blockoverride "portrait_button" {
                 onclick = "[GetVariableSystem.Clear('ancestors_tree_open')]"
+                onclick = "[GetVariableSystem.Clear('ancestors_tree_reset_camera')]"
                 onclick = "[AncestorsTreeClose]"
             }
         }
@@ -85,6 +86,7 @@
         tooltip = "ANCESTORS_TREE_OPEN"
         visible = "[GetPlayer.IsValid]"
         onclick = "[GetScriptedGui('ancestors_tree_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'ancestors_tree_subject', CharacterWindow.GetCharacter.MakeScope ).End )]"
+        onclick = "[GetVariableSystem.Set('ancestors_tree_reset_camera', 'yes')]"
         onclick = "[GetVariableSystem.Set('ancestors_tree_open', 'yes')]"
     }
 }
@@ -121,6 +123,7 @@ window = {
 
             blockoverride "button_close" {
                 onclick = "[GetVariableSystem.Clear('ancestors_tree_open')]"
+                onclick = "[GetVariableSystem.Clear('ancestors_tree_reset_camera')]"
                 onclick = "[AncestorsTreeClose]"
             }
         }
@@ -129,9 +132,17 @@ window = {
             layoutpolicy_horizontal = expanding
             layoutpolicy_vertical = expanding
 
-            # Recreate the zoom area for each newly opened tree, with its default camera.
-            datamodel = "[GetPlayer.MakeScope.GetList('ancestors_tree_view')]"
+            # While the window is visible, give the GUI time to discard the
+            # old zoom area before showing a fresh one for the same root.
+            datamodel = "[DataModelSkipFirst( GetPlayer.MakeScope.GetList('ancestors_tree_view'), Select_int32( GetVariableSystem.Exists('ancestors_tree_reset_camera'), '(int32)1', '(int32)0' ) )]"
             datamodel_reuse_widgets = no
+
+            state = {
+                name = "reset_ancestors_tree_camera"
+                trigger_when = "[GetVariableSystem.Exists('ancestors_tree_reset_camera')]"
+                delay = 0.15
+                on_finish = "[GetVariableSystem.Clear('ancestors_tree_reset_camera')]"
+            }
 
             item = {
                 zoomarea = {
@@ -207,6 +218,14 @@ window = {
             }
 
             expand = {}
+
+            button_standard = {
+                name = "ancestors_tree_center_button"
+                size = { 150 36 }
+                text = "ANCESTORS_TREE_CENTER"
+                enabled = "[Not( GetVariableSystem.Exists('ancestors_tree_reset_camera') )]"
+                onclick = "[GetVariableSystem.Set('ancestors_tree_reset_camera', 'yes')]"
+            }
 
             button_standard = {
                 name = "ancestors_tree_extend_button"
