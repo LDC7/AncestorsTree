@@ -1,0 +1,29 @@
+﻿ancestors_tree_open = {
+    scope = character
+    saved_scopes = { ancestors_tree_subject }
+
+    effect = {
+        ancestors_tree_open_effect = yes
+    }
+}
+
+ancestors_tree_extend = {
+    scope = character
+
+    is_valid = {
+        any_in_list = { variable = ancestors_tree_frontier always = yes }
+    }
+
+    effect = {
+        ancestors_tree_next_generation_effect = yes
+        ancestors_tree_layout_effect = yes
+    }
+}
+
+ancestors_tree_close = {
+    scope = character
+
+    effect = {
+        ancestors_tree_close_effect = yes
+    }
+}

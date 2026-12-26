@@ -1,0 +1,161 @@
+﻿# Root is the viewing player. The subject may be any character.
+ancestors_tree_open_effect = {
+    ancestors_tree_close_effect = yes
+    set_variable = { name = ancestors_tree_depth value = 0 }
+    set_variable = { name = ancestors_tree_order value = 0 }
+
+    ancestors_tree_make_node_effect = { PERSON = scope:ancestors_tree_subject }
+    set_variable = { name = ancestors_tree_root value = scope:ancestors_tree_new_node }
+
+    while = {
+        count = 3
+        limit = {
+            any_in_list = { variable = ancestors_tree_frontier always = yes }
+        }
+        ancestors_tree_next_generation_effect = yes
+    }
+
+    ancestors_tree_layout_effect = yes
+}
+
+ancestors_tree_close_effect = {
+    every_in_list = {
+        variable = ancestors_tree_nodes
+        end_story = yes
+    }
+    clear_variable_list = ancestors_tree_nodes
+    clear_variable_list = ancestors_tree_frontier
+    clear_variable_map = ancestors_tree_seen
+    remove_variable = ancestors_tree_root
+    remove_variable = ancestors_tree_depth
+    remove_variable = ancestors_tree_order
+}
+
+# A story gives each occurrence an independent scope for its character and
+# layout. Only the first occurrence of a character can enter the frontier.
+ancestors_tree_make_node_effect = {
+    create_story = {
+        type = ancestors_tree_node
+        save_temporary_scope_as = ancestors_tree_new_node
+    }
+    scope:ancestors_tree_new_node = {
+        set_variable = { name = person value = $PERSON$ }
+        set_variable = { name = depth value = prev.var:ancestors_tree_depth }
+        set_variable = { name = order value = prev.var:ancestors_tree_order }
+    }
+    change_variable = { name = ancestors_tree_order add = 1 }
+    add_to_variable_list = { name = ancestors_tree_nodes target = scope:ancestors_tree_new_node }
+
+    if = {
+        limit = {
+            has_variable_map = ancestors_tree_seen
+            is_key_in_variable_map = { name = ancestors_tree_seen target = $PERSON$ }
+        }
+        scope:ancestors_tree_new_node = {
+            set_variable = duplicate
+        }
+    }
+    else = {
+        add_to_variable_map = {
+            name = ancestors_tree_seen
+            key = $PERSON$
+            value = scope:ancestors_tree_new_node
+        }
+        if = {
+            limit = {
+                $PERSON$ = { OR = { exists = father exists = mother } }
+            }
+            add_to_variable_list = { name = ancestors_tree_frontier target = scope:ancestors_tree_new_node }
+        }
+    }
+}
+
+ancestors_tree_next_generation_effect = {
+    # Snapshot the current frontier so that only one generation expands.
+    clear_local_variable_list = ancestors_tree_current_generation
+    every_in_list = {
+        variable = ancestors_tree_frontier
+        add_to_local_variable_list = { name = ancestors_tree_current_generation target = this }
+    }
+    clear_variable_list = ancestors_tree_frontier
+    change_variable = { name = ancestors_tree_depth add = 1 }
+
+    ordered_in_local_list = {
+        variable = ancestors_tree_current_generation
+        order_by = { value = var:order multiply = -1 }
+        max = var:ancestors_tree_order
+        check_range_bounds = no
+        save_temporary_scope_as = ancestors_tree_child
+
+        if = {
+            limit = { exists = var:person.father }
+            story_owner = {
+                ancestors_tree_make_node_effect = { PERSON = scope:ancestors_tree_child.var:person.father }
+            }
+            set_variable = { name = father_node value = scope:ancestors_tree_new_node }
+        }
+        if = {
+            limit = { exists = var:person.mother }
+            story_owner = {
+                ancestors_tree_make_node_effect = { PERSON = scope:ancestors_tree_child.var:person.mother }
+            }
+            set_variable = { name = mother_node value = scope:ancestors_tree_new_node }
+        }
+    }
+}
+
+ancestors_tree_layout_effect = {
+    # Reserve one card width per leaf, combining the two parent intervals.
+    ordered_in_list = {
+        variable = ancestors_tree_nodes
+        order_by = var:order
+        max = var:ancestors_tree_order
+        check_range_bounds = no
+        set_variable = {
+            name = width
+            value = {
+                value = 0
+                if = { limit = { exists = var:father_node } add = var:father_node.var:width }
+                if = { limit = { exists = var:mother_node } add = var:mother_node.var:width }
+                min = 158
+            }
+        }
+    }
+
+    # Center the subject at x = 0 so it stays put when more generations load.
+    var:ancestors_tree_root = {
+        set_variable = { name = left value = { value = var:width divide = -2 } }
+    }
+
+    ordered_in_list = {
+        variable = ancestors_tree_nodes
+        order_by = { value = var:order multiply = -1 }
+        max = var:ancestors_tree_order
+        check_range_bounds = no
+        set_variable = { name = x value = { value = var:left add = { value = var:width divide = 2 } } }
+        set_variable = { name = y value = { value = var:depth multiply = -132 } }
+        set_variable = { name = canvas_y value = { value = var:y subtract = var:order } }
+        if = {
+            limit = { exists = var:child_node }
+            set_variable = { name = edge_x value = { value = var:child_node.var:x subtract = var:x } }
+        }
+
+        var:father_node ?= {
+            set_variable = { name = child_node value = prev }
+            set_variable = { name = left value = prev.var:left }
+        }
+        var:mother_node ?= {
+            set_variable = { name = child_node value = prev }
+            set_variable = {
+                name = left
+                value = {
+                    value = prev.var:left
+                    if = {
+                        limit = { exists = prev.var:father_node }
+                        add = prev.var:father_node.var:width
+                    }
+                }
+            }
+        }
+    }
+}

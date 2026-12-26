@@ -1,0 +1,9 @@
+﻿l_russian:
+ ANCESTORS_TREE_OPEN: "Открыть дерево предков"
+ ANCESTORS_TREE_TITLE: "Дерево предков · [Character.GetShortUINameNotMeNoTooltip]"
+ ANCESTORS_TREE_EXTEND: "Показать ещё поколение"
+ ANCESTORS_TREE_EXTEND_TOOLTIP: "Показать родителей самых дальних предков, видимых сейчас."
+ ANCESTORS_TREE_COMPLETE: "Все известные предки показаны."
+ ANCESTORS_TREE_CONTROLS: "Перетаскивание — обзор · Колесо — масштаб"
+ ANCESTORS_TREE_REPEAT_MARK: "↶"
+ ANCESTORS_TREE_REPEAT_TOOLTIP: "Этот предок встречается в нескольких ветках. Его родители раскрыты при первом вхождении."

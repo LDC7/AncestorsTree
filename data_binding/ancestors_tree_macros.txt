@@ -1,0 +1,9 @@
+﻿macro = {
+    definition = "AncestorsTreePoint(X, Y)"
+    replace_with = "FloatToCVector2f( FixedPointToFloat( X ), FixedPointToFloat( Y ) )"
+}
+
+macro = {
+    definition = "AncestorsTreeClose"
+    replace_with = "GetScriptedGui('ancestors_tree_close').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )"
+}

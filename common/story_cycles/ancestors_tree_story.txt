@@ -1,0 +1,7 @@
+﻿ancestors_tree_node = {
+    visible = no
+
+    on_owner_death = {
+        end_story = yes
+    }
+}

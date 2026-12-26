@@ -1,0 +1,195 @@
+﻿types AncestorsTreeWidgets
+{
+    type ancestors_tree_card = widget {
+        size = { 146 106 }
+        position = { -73 0 }
+        alwaystransparent = yes
+
+        background = {
+            using = Background_Area_Solid
+        }
+        background = {
+            using = Background_Frame
+        }
+        background = {
+            visible = "[EqualTo_CFixedPoint( Story.MakeScope.Var('depth').GetValue, '(CFixedPoint)0' )]"
+            using = Background_Area_Dark_Border
+        }
+
+        portrait_head_small = {
+            parentanchor = top|hcenter
+            position = { 0 3 }
+            datacontext = "[Story.MakeScope.Var('person').Char]"
+
+            blockoverride "portrait_button" {
+                onclick = "[GetVariableSystem.Clear('ancestors_tree_open')]"
+                onclick = "[AncestorsTreeClose]"
+            }
+        }
+
+        text_single = {
+            parentanchor = bottom|hcenter
+            position = { 0 -4 }
+            size = { 136 20 }
+            align = center
+            using = Font_Size_Small
+            datacontext = "[Story.MakeScope.Var('person').Char]"
+            text = "[Character.GetShortUINameNotMeNoTooltip]"
+        }
+
+        text_single = {
+            parentanchor = top|right
+            position = { -6 3 }
+            visible = "[Story.MakeScope.Var('duplicate').IsSet]"
+            using = Font_Size_Medium
+            text = "ANCESTORS_TREE_REPEAT_MARK"
+            tooltip = "ANCESTORS_TREE_REPEAT_TOOLTIP"
+        }
+    }
+
+    type ancestors_tree_link = widget {
+        size = { 1 1 }
+        alwaystransparent = yes
+        visible = "[Story.MakeScope.Var('edge_x').IsSet]"
+
+        line = {
+            using = Line_DynastyTree
+            width = 3
+            from = { 0 106 }
+            to = { 0 119 }
+        }
+        line = {
+            using = Line_DynastyTree
+            width = 3
+            from = { 0 119 }
+            to = "[AncestorsTreePoint( Story.MakeScope.Var('edge_x').GetValue, '(CFixedPoint)119' )]"
+        }
+        line = {
+            using = Line_DynastyTree
+            width = 3
+            from = "[AncestorsTreePoint( Story.MakeScope.Var('edge_x').GetValue, '(CFixedPoint)119' )]"
+            to = "[AncestorsTreePoint( Story.MakeScope.Var('edge_x').GetValue, '(CFixedPoint)132' )]"
+        }
+    }
+
+    type ancestors_tree_open_button = button_dynasty_tree {
+        name = "ancestors_tree_open_button"
+        size = { 27 27 }
+        tooltip = "ANCESTORS_TREE_OPEN"
+        visible = "[GetPlayer.IsValid]"
+        onclick = "[GetScriptedGui('ancestors_tree_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'ancestors_tree_subject', CharacterWindow.GetCharacter.MakeScope ).End )]"
+        onclick = "[GetVariableSystem.Set('ancestors_tree_open', 'yes')]"
+    }
+}
+
+window = {
+    name = "ancestors_tree_window"
+    layer = top
+    size = { 96% 94% }
+    parentanchor = center
+    movable = no
+    visible = "[And( GetVariableSystem.Exists('ancestors_tree_open'), GetPlayer.MakeScope.Var('ancestors_tree_root').IsSet )]"
+    using = Window_Background
+    using = Animation_ShowHide_Standard
+
+    vbox = {
+        using = Window_Margins
+
+        header_pattern = {
+            layoutpolicy_horizontal = expanding
+
+            blockoverride "header_text" {
+                datacontext = "[GetPlayer.MakeScope.Var('ancestors_tree_root').Story.MakeScope.Var('person').Char]"
+                text = "ANCESTORS_TREE_TITLE"
+            }
+
+            blockoverride "button_close" {
+                onclick = "[GetVariableSystem.Clear('ancestors_tree_open')]"
+                onclick = "[AncestorsTreeClose]"
+            }
+        }
+
+        zoomarea = {
+            name = "ancestors_tree_zoom"
+            layoutpolicy_horizontal = expanding
+            layoutpolicy_vertical = expanding
+            scissor = yes
+            zoom = 1.0
+            zoom_step = 0.15
+            zoom_min = 0.1
+            zoom_max = 1.3
+            pan_position = { 0 0 }
+            draggable_by = left|middle
+
+            background = {
+                using = Background_Area_Dark_Border
+            }
+            background = {
+                texture = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds"
+                fittype = centercrop
+                alpha = 0.12
+            }
+
+            zoomwidget = {
+                widget = {
+                    size = { 100% 100% }
+                    allow_outside = yes
+
+                    fixedgridbox = {
+                        parentanchor = bottom|hcenter
+                        widgetanchor = top|hcenter
+                        position = { 0 -190 }
+                        addcolumn = 1
+                        addrow = 1
+                        datamodel_wrap = 1
+                        datamodel = "[GetPlayer.MakeScope.GetList('ancestors_tree_nodes')]"
+
+                        item = {
+                            widget = {
+                                size = { 1 1 }
+                                allow_outside = yes
+                                alwaystransparent = yes
+                                datacontext = "[Scope.Story]"
+
+                                widget = {
+                                    size = { 1 1 }
+                                    allow_outside = yes
+                                    alwaystransparent = yes
+                                    # Remove the fixed grid's one-pixel offset per item.
+                                    position = "[AncestorsTreePoint( Story.MakeScope.Var('x').GetValue, Story.MakeScope.Var('canvas_y').GetValue )]"
+
+                                    ancestors_tree_link = {}
+                                    ancestors_tree_card = {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        hbox = {
+            layoutpolicy_horizontal = expanding
+            margin = { 12 6 }
+            spacing = 12
+
+            text_single = {
+                text = "ANCESTORS_TREE_CONTROLS"
+                using = Font_Size_Small
+                default_format = "#weak"
+            }
+
+            expand = {}
+
+            button_standard = {
+                name = "ancestors_tree_extend_button"
+                size = { 220 36 }
+                text = "ANCESTORS_TREE_EXTEND"
+                datacontext = "[GetScriptedGui('ancestors_tree_extend')]"
+                enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                tooltip = "[SelectLocalization( ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'ANCESTORS_TREE_EXTEND_TOOLTIP', 'ANCESTORS_TREE_COMPLETE' )]"
+                onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+            }
+        }
+    }
+}
