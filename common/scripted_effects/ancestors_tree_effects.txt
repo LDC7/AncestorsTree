@@ -16,9 +16,11 @@ ancestors_tree_open_effect = {
     }
 
     ancestors_tree_layout_effect = yes
+    add_to_variable_list = { name = ancestors_tree_view target = var:ancestors_tree_root }
 }
 
 ancestors_tree_close_effect = {
+    clear_variable_list = ancestors_tree_view
     every_in_list = {
         variable = ancestors_tree_nodes
         end_story = yes

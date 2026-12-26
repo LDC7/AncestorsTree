@@ -5,5 +5,5 @@
  ANCESTORS_TREE_EXTEND_TOOLTIP: "Show the parents of the oldest ancestors currently displayed."
  ANCESTORS_TREE_COMPLETE: "All known ancestors are displayed."
  ANCESTORS_TREE_CONTROLS: "Drag to move · Scroll to zoom"
- ANCESTORS_TREE_REPEAT_MARK: "↶"
+ ANCESTORS_TREE_REPEAT_MARK: "Repeat"
  ANCESTORS_TREE_REPEAT_TOOLTIP: "This ancestor appears in more than one branch. Their parents are shown at the first occurrence."
