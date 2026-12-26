@@ -1,0 +1,10 @@
+﻿l_korean:
+ ANCESTORS_TREE_OPEN: "조상 가계도 열기"
+ ANCESTORS_TREE_TITLE: "조상 가계도 · [Character.GetShortUINameNotMeNoTooltip]"
+ ANCESTORS_TREE_EXTEND: "이전 세대 더 보기"
+ ANCESTORS_TREE_EXTEND_TOOLTIP: "현재 표시된 조상 중 가장 먼 세대의 부모를 표시합니다."
+ ANCESTORS_TREE_COMPLETE: "알려진 조상을 모두 표시했습니다."
+ ANCESTORS_TREE_CONTROLS: "드래그로 이동 · 마우스 휠로 확대 및 축소"
+ ANCESTORS_TREE_CENTER: "중앙으로"
+ ANCESTORS_TREE_REPEAT_MARK: "중복"
+ ANCESTORS_TREE_REPEAT_TOOLTIP: "이 조상은 여러 갈래에 등장합니다. 부모는 처음 등장하는 갈래에만 표시됩니다."

@@ -1,0 +1,10 @@
+﻿l_japanese:
+ ANCESTORS_TREE_OPEN: "祖先の系図を開く"
+ ANCESTORS_TREE_TITLE: "祖先の系図 · [Character.GetShortUINameNotMeNoTooltip]"
+ ANCESTORS_TREE_EXTEND: "さらに前の世代を表示"
+ ANCESTORS_TREE_EXTEND_TOOLTIP: "現在表示されている最も古い世代の人物の両親を表示します。"
+ ANCESTORS_TREE_COMPLETE: "判明している祖先はすべて表示されています。"
+ ANCESTORS_TREE_CONTROLS: "ドラッグで移動 · ホイールで拡大・縮小"
+ ANCESTORS_TREE_CENTER: "中央に戻す"
+ ANCESTORS_TREE_REPEAT_MARK: "重複"
+ ANCESTORS_TREE_REPEAT_TOOLTIP: "この祖先は複数の枝に登場します。両親は最初に登場する枝にのみ表示されます。"

@@ -1,0 +1,10 @@
+﻿l_polish:
+ ANCESTORS_TREE_OPEN: "Otwórz drzewo przodków"
+ ANCESTORS_TREE_TITLE: "Drzewo przodków · [Character.GetShortUINameNotMeNoTooltip]"
+ ANCESTORS_TREE_EXTEND: "Pokaż kolejne pokolenie"
+ ANCESTORS_TREE_EXTEND_TOOLTIP: "Pokazuje rodziców najdalszych spośród widocznych przodków."
+ ANCESTORS_TREE_COMPLETE: "Wyświetlono wszystkich znanych przodków."
+ ANCESTORS_TREE_CONTROLS: "Przeciągnij, aby przesunąć · Kółko myszy zmienia skalę"
+ ANCESTORS_TREE_CENTER: "Wyśrodkuj"
+ ANCESTORS_TREE_REPEAT_MARK: "Powt."
+ ANCESTORS_TREE_REPEAT_TOOLTIP: "Ten przodek pojawia się w kilku gałęziach. Rodzice tej osoby są widoczni tylko przy pierwszym wystąpieniu."

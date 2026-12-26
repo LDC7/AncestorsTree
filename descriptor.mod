@@ -3,4 +3,5 @@ tags={
     "Utilities"
 }
 name="Ancestors Tree"
-supported_version="1.21.*"
+supported_version="1.*"
+picture="thumbnail.png"

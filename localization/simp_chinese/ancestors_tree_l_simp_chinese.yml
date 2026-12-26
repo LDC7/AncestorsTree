@@ -1,0 +1,10 @@
+﻿l_simp_chinese:
+ ANCESTORS_TREE_OPEN: "打开祖先树"
+ ANCESTORS_TREE_TITLE: "祖先树 · [Character.GetShortUINameNotMeNoTooltip]"
+ ANCESTORS_TREE_EXTEND: "显示更早一代"
+ ANCESTORS_TREE_EXTEND_TOOLTIP: "显示当前可见的最早一代祖先的父母。"
+ ANCESTORS_TREE_COMPLETE: "已显示所有已知祖先。"
+ ANCESTORS_TREE_CONTROLS: "拖动以平移 · 滚轮缩放"
+ ANCESTORS_TREE_CENTER: "回到角色"
+ ANCESTORS_TREE_REPEAT_MARK: "重复"
+ ANCESTORS_TREE_REPEAT_TOOLTIP: "这位祖先出现在多个分支中。其父母只在首次出现的位置显示。"

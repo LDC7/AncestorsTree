@@ -1,0 +1,10 @@
+﻿l_german:
+ ANCESTORS_TREE_OPEN: "Ahnenbaum öffnen"
+ ANCESTORS_TREE_TITLE: "Ahnenbaum · [Character.GetShortUINameNotMeNoTooltip]"
+ ANCESTORS_TREE_EXTEND: "Weitere Generation anzeigen"
+ ANCESTORS_TREE_EXTEND_TOOLTIP: "Zeigt die Eltern der ältesten derzeit sichtbaren Vorfahren."
+ ANCESTORS_TREE_COMPLETE: "Alle bekannten Vorfahren werden angezeigt."
+ ANCESTORS_TREE_CONTROLS: "Ziehen zum Verschieben · Mausrad zum Zoomen"
+ ANCESTORS_TREE_CENTER: "Zentrieren"
+ ANCESTORS_TREE_REPEAT_MARK: "Doppelt"
+ ANCESTORS_TREE_REPEAT_TOOLTIP: "Dieser Vorfahr erscheint in mehreren Zweigen. Seine Eltern werden beim ersten Vorkommen angezeigt."

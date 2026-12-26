@@ -1,0 +1,10 @@
+﻿l_spanish:
+ ANCESTORS_TREE_OPEN: "Abrir árbol de antepasados"
+ ANCESTORS_TREE_TITLE: "Árbol de antepasados · [Character.GetShortUINameNotMeNoTooltip]"
+ ANCESTORS_TREE_EXTEND: "Mostrar otra generación"
+ ANCESTORS_TREE_EXTEND_TOOLTIP: "Muestra a los padres de los antepasados más lejanos que se ven en este momento."
+ ANCESTORS_TREE_COMPLETE: "Se muestran todos los antepasados conocidos."
+ ANCESTORS_TREE_CONTROLS: "Arrastra para mover la vista · Usa la rueda para cambiar el zoom"
+ ANCESTORS_TREE_CENTER: "Centrar"
+ ANCESTORS_TREE_REPEAT_MARK: "Repetido"
+ ANCESTORS_TREE_REPEAT_TOOLTIP: "Este antepasado aparece en varias ramas. Sus padres solo se muestran en la primera aparición."

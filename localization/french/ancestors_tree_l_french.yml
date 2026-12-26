@@ -1,0 +1,10 @@
+﻿l_french:
+ ANCESTORS_TREE_OPEN: "Ouvrir l’arbre des ancêtres"
+ ANCESTORS_TREE_TITLE: "Arbre des ancêtres · [Character.GetShortUINameNotMeNoTooltip]"
+ ANCESTORS_TREE_EXTEND: "Afficher une génération de plus"
+ ANCESTORS_TREE_EXTEND_TOOLTIP: "Affiche les parents des ancêtres les plus éloignés actuellement visibles."
+ ANCESTORS_TREE_COMPLETE: "Tous les ancêtres connus sont affichés."
+ ANCESTORS_TREE_CONTROLS: "Glisser pour déplacer la vue · Molette pour zoomer"
+ ANCESTORS_TREE_CENTER: "Recentrer"
+ ANCESTORS_TREE_REPEAT_MARK: "Répété"
+ ANCESTORS_TREE_REPEAT_TOOLTIP: "Cet ancêtre figure dans plusieurs branches. Ses parents sont affichés à sa première apparition."
