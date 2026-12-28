@@ -8,3 +8,6 @@
  ANCESTORS_TREE_CENTER: "중앙으로"
  ANCESTORS_TREE_REPEAT_MARK: "중복"
  ANCESTORS_TREE_REPEAT_TOOLTIP: "이 조상은 여러 갈래에 등장합니다. 부모는 처음 등장하는 갈래에만 표시됩니다."
+ ANCESTORS_TREE_TITLED_ONLY: "작위를 보유했던 조상만"
+ ANCESTORS_TREE_TITLED_ONLY_TOOLTIP: "현재 또는 사망 당시 작위를 보유한 조상을 표시합니다. 선택한 인물은 항상 표시됩니다."
+ ANCESTORS_TREE_MINIMUM_TITLE_TIER_TOOLTIP: "이 등급 이상의 작위를 보유한 조상을 표시합니다."

@@ -20,6 +20,73 @@ ancestors_tree_extend = {
     }
 }
 
+ancestors_tree_toggle_titled_only = {
+    scope = character
+
+    is_valid = {
+        exists = var:ancestors_tree_root
+    }
+
+    effect = {
+        if = {
+            limit = { has_variable = ancestors_tree_titled_only }
+            remove_variable = ancestors_tree_titled_only
+        }
+        else = {
+            set_variable = ancestors_tree_titled_only
+        }
+        ancestors_tree_layout_effect = yes
+    }
+}
+
+ancestors_tree_select_tier_barony = {
+    scope = character
+
+    effect = {
+        ancestors_tree_set_minimum_title_tier_effect = { TIER = tier_barony }
+    }
+}
+
+ancestors_tree_select_tier_county = {
+    scope = character
+
+    effect = {
+        ancestors_tree_set_minimum_title_tier_effect = { TIER = tier_county }
+    }
+}
+
+ancestors_tree_select_tier_duchy = {
+    scope = character
+
+    effect = {
+        ancestors_tree_set_minimum_title_tier_effect = { TIER = tier_duchy }
+    }
+}
+
+ancestors_tree_select_tier_kingdom = {
+    scope = character
+
+    effect = {
+        ancestors_tree_set_minimum_title_tier_effect = { TIER = tier_kingdom }
+    }
+}
+
+ancestors_tree_select_tier_empire = {
+    scope = character
+
+    effect = {
+        ancestors_tree_set_minimum_title_tier_effect = { TIER = tier_empire }
+    }
+}
+
+ancestors_tree_select_tier_hegemony = {
+    scope = character
+
+    effect = {
+        ancestors_tree_set_minimum_title_tier_effect = { TIER = tier_hegemony }
+    }
+}
+
 ancestors_tree_close = {
     scope = character
 

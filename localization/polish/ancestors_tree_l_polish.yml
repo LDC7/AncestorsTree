@@ -8,3 +8,6 @@
  ANCESTORS_TREE_CENTER: "Wyśrodkuj"
  ANCESTORS_TREE_REPEAT_MARK: "Powt."
  ANCESTORS_TREE_REPEAT_TOOLTIP: "Ten przodek pojawia się w kilku gałęziach. Rodzice tej osoby są widoczni tylko przy pierwszym wystąpieniu."
+ ANCESTORS_TREE_TITLED_ONLY: "Tylko z tytułami"
+ ANCESTORS_TREE_TITLED_ONLY_TOOLTIP: "Pokazuje przodków, którzy mają tytuł lub mieli go w chwili śmierci. Wybrana postać jest zawsze widoczna."
+ ANCESTORS_TREE_MINIMUM_TITLE_TIER_TOOLTIP: "Pokazuje przodków z tytułami tej lub wyższej rangi."

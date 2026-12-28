@@ -8,3 +8,6 @@
  ANCESTORS_TREE_CENTER: "Recenter"
  ANCESTORS_TREE_REPEAT_MARK: "Repeat"
  ANCESTORS_TREE_REPEAT_TOOLTIP: "This ancestor appears in more than one branch. Their parents are shown at the first occurrence."
+ ANCESTORS_TREE_TITLED_ONLY: "Title holders only"
+ ANCESTORS_TREE_TITLED_ONLY_TOOLTIP: "Show ancestors with a title now or at the time of their death. The selected character is always shown."
+ ANCESTORS_TREE_MINIMUM_TITLE_TIER_TOOLTIP: "Show ancestors with titles of this rank or higher."

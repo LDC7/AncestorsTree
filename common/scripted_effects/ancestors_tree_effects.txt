@@ -1,6 +1,19 @@
 ﻿# Root is the viewing player. The subject may be any character.
 ancestors_tree_open_effect = {
     ancestors_tree_close_effect = yes
+    if = {
+        limit = { NOT = { has_variable = ancestors_tree_minimum_title_tier } }
+        set_variable = { name = ancestors_tree_minimum_title_tier value = tier_barony }
+    }
+    if = {
+        limit = { NOT = { has_variable_list = ancestors_tree_title_tiers } }
+        add_to_variable_list = { name = ancestors_tree_title_tiers target = flag:barony }
+        add_to_variable_list = { name = ancestors_tree_title_tiers target = flag:county }
+        add_to_variable_list = { name = ancestors_tree_title_tiers target = flag:duchy }
+        add_to_variable_list = { name = ancestors_tree_title_tiers target = flag:kingdom }
+        add_to_variable_list = { name = ancestors_tree_title_tiers target = flag:empire }
+        add_to_variable_list = { name = ancestors_tree_title_tiers target = flag:hegemony }
+    }
     set_variable = { name = ancestors_tree_depth value = 0 }
     set_variable = { name = ancestors_tree_order value = 0 }
 
@@ -28,6 +41,10 @@ ancestors_tree_close_effect = {
     clear_variable_list = ancestors_tree_nodes
     clear_variable_list = ancestors_tree_frontier
     clear_variable_map = ancestors_tree_seen
+    remove_variable = ancestors_tree_titled_only
+    # Discard any title history cache left by the earlier filter.
+    clear_variable_map = ancestors_tree_past_title_holders
+    remove_variable = ancestors_tree_title_history_indexed
     remove_variable = ancestors_tree_root
     remove_variable = ancestors_tree_depth
     remove_variable = ancestors_tree_order
@@ -106,20 +123,63 @@ ancestors_tree_next_generation_effect = {
     }
 }
 
+ancestors_tree_set_minimum_title_tier_effect = {
+    if = {
+        limit = {
+            exists = var:ancestors_tree_root
+            has_variable = ancestors_tree_titled_only
+            NOT = { var:ancestors_tree_minimum_title_tier = $TIER$ }
+        }
+        set_variable = { name = ancestors_tree_minimum_title_tier value = $TIER$ }
+        ancestors_tree_layout_effect = yes
+    }
+}
+
 ancestors_tree_layout_effect = {
-    # Reserve one card width per leaf, combining the two parent intervals.
+    if = {
+        limit = { has_variable = ancestors_tree_titled_only }
+        set_local_variable = { name = minimum_title_tier value = var:ancestors_tree_minimum_title_tier }
+    }
+
+    # Prune empty branches while retaining the paths to visible ancestors.
+    # Width is zero only for hidden nodes without any visible ancestors.
     ordered_in_list = {
         variable = ancestors_tree_nodes
         order_by = var:order
         max = var:ancestors_tree_order
         check_range_bounds = no
+
+        if = {
+            limit = {
+                var:depth > 0
+                prev = { has_variable = ancestors_tree_titled_only }
+                var:person = {
+                    # The engine retains the title tier of deceased rulers.
+                    trigger_if = {
+                        limit = { is_alive = yes }
+                        NOT = { any_held_title = { tier >= local_var:minimum_title_tier } }
+                    }
+                    trigger_else = {
+                        highest_held_title_tier < local_var:minimum_title_tier
+                    }
+                }
+            }
+            set_variable = hidden_by_title_filter
+        }
+        else = {
+            remove_variable = hidden_by_title_filter
+        }
+
         set_variable = {
             name = width
             value = {
                 value = 0
                 if = { limit = { exists = var:father_node } add = var:father_node.var:width }
                 if = { limit = { exists = var:mother_node } add = var:mother_node.var:width }
-                min = 158
+                if = {
+                    limit = { NOT = { has_variable = hidden_by_title_filter } }
+                    min = 158
+                }
             }
         }
     }
@@ -150,6 +210,14 @@ ancestors_tree_layout_effect = {
             }
             set_variable = { name = link_start value = { value = var:x subtract = var:link_left } }
             set_variable = { name = link_end value = { value = var:child_node.var:x subtract = var:link_left } }
+            set_variable = {
+                name = link_tail_height
+                value = {
+                    value = 14
+                    # Continue to the bottom of an omitted card to join its outgoing line.
+                    if = { limit = { var:child_node = { has_variable = hidden_by_title_filter } } add = 106 }
+                }
+            }
             set_variable = {
                 name = link_span
                 value = { value = var:x min = var:child_node.var:x subtract = var:link_left subtract = 10 }

@@ -8,3 +8,6 @@
  ANCESTORS_TREE_CENTER: "回到角色"
  ANCESTORS_TREE_REPEAT_MARK: "重复"
  ANCESTORS_TREE_REPEAT_TOOLTIP: "这位祖先出现在多个分支中。其父母只在首次出现的位置显示。"
+ ANCESTORS_TREE_TITLED_ONLY: "仅显示拥有过头衔的祖先"
+ ANCESTORS_TREE_TITLED_ONLY_TOOLTIP: "显示当前持有头衔或去世时持有头衔的祖先。所选角色始终可见。"
+ ANCESTORS_TREE_MINIMUM_TITLE_TIER_TOOLTIP: "显示持有此等级或更高等级头衔的祖先。"

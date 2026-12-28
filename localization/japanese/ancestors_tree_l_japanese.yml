@@ -8,3 +8,6 @@
  ANCESTORS_TREE_CENTER: "中央に戻す"
  ANCESTORS_TREE_REPEAT_MARK: "重複"
  ANCESTORS_TREE_REPEAT_TOOLTIP: "この祖先は複数の枝に登場します。両親は最初に登場する枝にのみ表示されます。"
+ ANCESTORS_TREE_TITLED_ONLY: "称号を持った祖先のみ"
+ ANCESTORS_TREE_TITLED_ONLY_TOOLTIP: "現在または死亡時に称号を保有していた祖先を表示します。選択した人物は常に表示されます。"
+ ANCESTORS_TREE_MINIMUM_TITLE_TIER_TOOLTIP: "このランク以上の称号を持つ祖先を表示します。"

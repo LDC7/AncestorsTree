@@ -8,3 +8,6 @@
  ANCESTORS_TREE_CENTER: "Recentrer"
  ANCESTORS_TREE_REPEAT_MARK: "Répété"
  ANCESTORS_TREE_REPEAT_TOOLTIP: "Cet ancêtre figure dans plusieurs branches. Ses parents sont affichés à sa première apparition."
+ ANCESTORS_TREE_TITLED_ONLY: "Ancêtres titrés"
+ ANCESTORS_TREE_TITLED_ONLY_TOOLTIP: "Affiche les ancêtres qui détiennent un titre ou en détenaient un à leur mort. Le personnage sélectionné reste toujours visible."
+ ANCESTORS_TREE_MINIMUM_TITLE_TIER_TOOLTIP: "Affiche les ancêtres qui ont des titres de ce rang ou d’un rang supérieur."

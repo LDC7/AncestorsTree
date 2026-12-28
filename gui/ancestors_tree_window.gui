@@ -5,6 +5,7 @@
         datacontext = "[Scope.Story]"
         position = "[AncestorsTreePoint( Subtract_CFixedPoint( Story.MakeScope.Var('x').GetValue, '(CFixedPoint)73' ), Story.MakeScope.Var('y').GetValue )]"
         alwaystransparent = yes
+        visible = "[Not( Story.MakeScope.Var('hidden_by_title_filter').IsSet )]"
 
         background = {
             using = Background_Area_Solid
@@ -52,10 +53,10 @@
 
     type ancestors_tree_link = widget {
         datacontext = "[Scope.Story]"
-        size = "[AncestorsTreePoint( Add_CFixedPoint( Story.MakeScope.Var('link_span').GetValue, '(CFixedPoint)20' ), '(CFixedPoint)46' )]"
+        size = "[AncestorsTreePoint( Add_CFixedPoint( Story.MakeScope.Var('link_span').GetValue, '(CFixedPoint)20' ), Add_CFixedPoint( Story.MakeScope.Var('link_tail_height').GetValue, '(CFixedPoint)32' ) )]"
         position = "[AncestorsTreePoint( Story.MakeScope.Var('link_left').GetValue, Add_CFixedPoint( Story.MakeScope.Var('y').GetValue, '(CFixedPoint)96' ) )]"
         alwaystransparent = yes
-        visible = "[Story.MakeScope.Var('link_span').IsSet]"
+        visible = "[And( Story.MakeScope.Var('link_span').IsSet, GreaterThan_CFixedPoint( Story.MakeScope.Var('width').GetValue, '(CFixedPoint)0' ) )]"
 
         widget = {
             using = AncestorsTreeStroke
@@ -76,8 +77,15 @@
             using = AncestorsTreeStroke
             widgetanchor = top|hcenter
             position = "[AncestorsTreePoint( Story.MakeScope.Var('link_end').GetValue, '(CFixedPoint)22' )]"
-            size = "[FloatToCVector2f( AncestorsTreeStrokeWidth, '(float)14' )]"
+            size = "[FloatToCVector2f( AncestorsTreeStrokeWidth, FixedPointToFloat( Story.MakeScope.Var('link_tail_height').GetValue ) )]"
         }
+    }
+
+    type ancestors_tree_title_tier_option = button_standard {
+        size = { 170 32 }
+
+        block "rank" {}
+        onclick = "[GetVariableSystem.Clear('ancestors_tree_title_tier_menu')]"
     }
 
     type ancestors_tree_open_button = button_dynasty_tree {
@@ -86,6 +94,7 @@
         tooltip = "ANCESTORS_TREE_OPEN"
         visible = "[GetPlayer.IsValid]"
         onclick = "[GetScriptedGui('ancestors_tree_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'ancestors_tree_subject', CharacterWindow.GetCharacter.MakeScope ).End )]"
+        onclick = "[GetVariableSystem.Clear('ancestors_tree_title_tier_menu')]"
         onclick = "[GetVariableSystem.Set('ancestors_tree_reset_camera', 'yes')]"
         onclick = "[GetVariableSystem.Set('ancestors_tree_open', 'yes')]"
     }
@@ -208,6 +217,7 @@ window = {
 
         hbox = {
             layoutpolicy_horizontal = expanding
+            allow_outside = yes
             margin = { 12 6 }
             spacing = 12
 
@@ -219,6 +229,102 @@ window = {
 
             expand = {}
 
+            button_checkbox_label = {
+                name = "ancestors_tree_titled_only_checkbox"
+                tooltip = "ANCESTORS_TREE_TITLED_ONLY_TOOLTIP"
+                onclick = "[GetScriptedGui('ancestors_tree_toggle_titled_only').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                onclick = "[GetVariableSystem.Clear('ancestors_tree_title_tier_menu')]"
+
+                blockoverride "checkbox" {
+                    checked = "[GetPlayer.MakeScope.Var('ancestors_tree_titled_only').IsSet]"
+                }
+
+                blockoverride "text" {
+                    text = "ANCESTORS_TREE_TITLED_ONLY"
+                }
+            }
+
+            widget = {
+                name = "ancestors_tree_minimum_title_tier_dropdown"
+                size = { 170 32 }
+                allow_outside = yes
+                visible = "[GetPlayer.MakeScope.Var('ancestors_tree_titled_only').IsSet]"
+
+                hbox = {
+                    size = { 100% 100% }
+                    datamodel_reuse_widgets = no
+                    datamodel = "[DataModelFirst( DataModelSkipFirst( GetPlayer.MakeScope.GetList('ancestors_tree_title_tiers'), Subtract_int32( FixedPointToInt( GetPlayer.MakeScope.Var('ancestors_tree_minimum_title_tier').GetValue ), '(int32)1' ) ), '(int32)1' )]"
+
+                    item = {
+                        button_standard = {
+                            size = { 170 32 }
+                            text = "[Localize( Scope.GetFlagName )]"
+                            tooltip = "ANCESTORS_TREE_MINIMUM_TITLE_TIER_TOOLTIP"
+                            onclick = "[GetVariableSystem.Toggle('ancestors_tree_title_tier_menu')]"
+
+                            icon = {
+                                parentanchor = right|vcenter
+                                position = { -10 0 }
+                                size = { 12 12 }
+                                texture = "gfx/interface/icons/flat_icons/arrow_down.dds"
+                                alwaystransparent = yes
+                            }
+                        }
+                    }
+                }
+
+                vbox = {
+                    position = { 0 -4 }
+                    parentanchor = top|left
+                    widgetanchor = bottom|left
+                    visible = "[GetVariableSystem.Exists('ancestors_tree_title_tier_menu')]"
+
+                    background = { using = Background_DropDown }
+
+                    ancestors_tree_title_tier_option = {
+                        blockoverride "rank" {
+                            text = "barony"
+                            onclick = "[GetScriptedGui('ancestors_tree_select_tier_barony').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                        }
+                    }
+
+                    ancestors_tree_title_tier_option = {
+                        blockoverride "rank" {
+                            text = "county"
+                            onclick = "[GetScriptedGui('ancestors_tree_select_tier_county').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                        }
+                    }
+
+                    ancestors_tree_title_tier_option = {
+                        blockoverride "rank" {
+                            text = "duchy"
+                            onclick = "[GetScriptedGui('ancestors_tree_select_tier_duchy').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                        }
+                    }
+
+                    ancestors_tree_title_tier_option = {
+                        blockoverride "rank" {
+                            text = "kingdom"
+                            onclick = "[GetScriptedGui('ancestors_tree_select_tier_kingdom').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                        }
+                    }
+
+                    ancestors_tree_title_tier_option = {
+                        blockoverride "rank" {
+                            text = "empire"
+                            onclick = "[GetScriptedGui('ancestors_tree_select_tier_empire').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                        }
+                    }
+
+                    ancestors_tree_title_tier_option = {
+                        blockoverride "rank" {
+                            text = "hegemony"
+                            onclick = "[GetScriptedGui('ancestors_tree_select_tier_hegemony').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                        }
+                    }
+                }
+            }
+
             button_standard = {
                 name = "ancestors_tree_center_button"
                 size = { 150 36 }
@@ -227,14 +333,26 @@ window = {
                 onclick = "[GetVariableSystem.Set('ancestors_tree_reset_camera', 'yes')]"
             }
 
-            button_standard = {
-                name = "ancestors_tree_extend_button"
+            widget = {
                 size = { 220 36 }
-                text = "ANCESTORS_TREE_EXTEND"
-                datacontext = "[GetScriptedGui('ancestors_tree_extend')]"
-                enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-                tooltip = "[SelectLocalization( ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'ANCESTORS_TREE_EXTEND_TOOLTIP', 'ANCESTORS_TREE_COMPLETE' )]"
-                onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+
+                button_standard = {
+                    name = "ancestors_tree_extend_button"
+                    size = { 100% 100% }
+                    visible = "[DataModelHasItems( GetPlayer.MakeScope.GetList('ancestors_tree_frontier') )]"
+                    text = "ANCESTORS_TREE_EXTEND"
+                    tooltip = "ANCESTORS_TREE_EXTEND_TOOLTIP"
+                    onclick = "[GetScriptedGui('ancestors_tree_extend').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+                }
+
+                button_standard = {
+                    name = "ancestors_tree_extend_unavailable"
+                    size = { 100% 100% }
+                    visible = "[Not( DataModelHasItems( GetPlayer.MakeScope.GetList('ancestors_tree_frontier') ) )]"
+                    enabled = no
+                    text = "ANCESTORS_TREE_EXTEND"
+                    tooltip = "ANCESTORS_TREE_COMPLETE"
+                }
             }
         }
     }
