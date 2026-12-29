@@ -8,6 +8,7 @@
  ANCESTORS_TREE_CENTER: "К персонажу"
  ANCESTORS_TREE_REPEAT_MARK: "Повтор"
  ANCESTORS_TREE_REPEAT_TOOLTIP: "Этот предок встречается в нескольких ветках. Его родители раскрыты при первом вхождении."
+ ANCESTORS_TREE_HIDE_REPEATS: "Скрыть повторы"
  ANCESTORS_TREE_TITLED_ONLY: "Только с титулами"
  ANCESTORS_TREE_TITLED_ONLY_TOOLTIP: "Показывать предков, у которых есть титул сейчас или был на момент смерти. Выбранный персонаж всегда виден."
  ANCESTORS_TREE_MINIMUM_TITLE_TIER_TOOLTIP: "Показывать предков с титулами этого ранга и выше."

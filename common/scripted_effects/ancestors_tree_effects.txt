@@ -42,6 +42,7 @@ ancestors_tree_close_effect = {
     clear_variable_list = ancestors_tree_frontier
     clear_variable_map = ancestors_tree_seen
     remove_variable = ancestors_tree_titled_only
+    remove_variable = ancestors_tree_hide_repeats
     # Discard any title history cache left by the earlier filter.
     clear_variable_map = ancestors_tree_past_title_holders
     remove_variable = ancestors_tree_title_history_indexed
@@ -152,22 +153,30 @@ ancestors_tree_layout_effect = {
         if = {
             limit = {
                 var:depth > 0
-                prev = { has_variable = ancestors_tree_titled_only }
-                var:person = {
-                    # The engine retains the title tier of deceased rulers.
-                    trigger_if = {
-                        limit = { is_alive = yes }
-                        NOT = { any_held_title = { tier >= local_var:minimum_title_tier } }
+                OR = {
+                    AND = {
+                        has_variable = duplicate
+                        prev = { has_variable = ancestors_tree_hide_repeats }
                     }
-                    trigger_else = {
-                        highest_held_title_tier < local_var:minimum_title_tier
+                    AND = {
+                        prev = { has_variable = ancestors_tree_titled_only }
+                        var:person = {
+                            # The engine retains the title tier of deceased rulers.
+                            trigger_if = {
+                                limit = { is_alive = yes }
+                                NOT = { any_held_title = { tier >= local_var:minimum_title_tier } }
+                            }
+                            trigger_else = {
+                                highest_held_title_tier < local_var:minimum_title_tier
+                            }
+                        }
                     }
                 }
             }
-            set_variable = hidden_by_title_filter
+            set_variable = hidden_by_filter
         }
         else = {
-            remove_variable = hidden_by_title_filter
+            remove_variable = hidden_by_filter
         }
 
         set_variable = {
@@ -177,7 +186,7 @@ ancestors_tree_layout_effect = {
                 if = { limit = { exists = var:father_node } add = var:father_node.var:width }
                 if = { limit = { exists = var:mother_node } add = var:mother_node.var:width }
                 if = {
-                    limit = { NOT = { has_variable = hidden_by_title_filter } }
+                    limit = { NOT = { has_variable = hidden_by_filter } }
                     min = 158
                 }
             }
@@ -203,7 +212,10 @@ ancestors_tree_layout_effect = {
         set_variable = { name = y value = { value = prev.var:ancestors_tree_depth subtract = var:depth multiply = 132 } }
 
         if = {
-            limit = { exists = var:child_node }
+            limit = {
+                exists = var:child_node
+                var:width > 0
+            }
             set_variable = {
                 name = link_left
                 value = { value = var:x max = var:child_node.var:x subtract = 10 }
@@ -215,13 +227,16 @@ ancestors_tree_layout_effect = {
                 value = {
                     value = 14
                     # Continue to the bottom of an omitted card to join its outgoing line.
-                    if = { limit = { var:child_node = { has_variable = hidden_by_title_filter } } add = 106 }
+                    if = { limit = { var:child_node = { has_variable = hidden_by_filter } } add = 106 }
                 }
             }
             set_variable = {
                 name = link_span
                 value = { value = var:x min = var:child_node.var:x subtract = var:link_left subtract = 10 }
             }
+        }
+        else = {
+            remove_variable = link_span
         }
 
         var:father_node ?= {

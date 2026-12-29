@@ -39,6 +39,25 @@ ancestors_tree_toggle_titled_only = {
     }
 }
 
+ancestors_tree_toggle_hide_repeats = {
+    scope = character
+
+    is_valid = {
+        exists = var:ancestors_tree_root
+    }
+
+    effect = {
+        if = {
+            limit = { has_variable = ancestors_tree_hide_repeats }
+            remove_variable = ancestors_tree_hide_repeats
+        }
+        else = {
+            set_variable = ancestors_tree_hide_repeats
+        }
+        ancestors_tree_layout_effect = yes
+    }
+}
+
 ancestors_tree_select_tier_barony = {
     scope = character
 

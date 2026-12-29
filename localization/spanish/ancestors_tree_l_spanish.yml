@@ -8,6 +8,7 @@
  ANCESTORS_TREE_CENTER: "Centrar"
  ANCESTORS_TREE_REPEAT_MARK: "Repetido"
  ANCESTORS_TREE_REPEAT_TOOLTIP: "Este antepasado aparece en varias ramas. Sus padres solo se muestran en la primera aparición."
+ ANCESTORS_TREE_HIDE_REPEATS: "Ocultar repetidos"
  ANCESTORS_TREE_TITLED_ONLY: "Solo con títulos"
  ANCESTORS_TREE_TITLED_ONLY_TOOLTIP: "Muestra los antepasados que tienen un título o lo tenían en el momento de su muerte. El personaje seleccionado se muestra siempre."
  ANCESTORS_TREE_MINIMUM_TITLE_TIER_TOOLTIP: "Muestra los antepasados con títulos de este rango o superior."

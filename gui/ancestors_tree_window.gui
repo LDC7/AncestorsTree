@@ -5,7 +5,7 @@
         datacontext = "[Scope.Story]"
         position = "[AncestorsTreePoint( Subtract_CFixedPoint( Story.MakeScope.Var('x').GetValue, '(CFixedPoint)73' ), Story.MakeScope.Var('y').GetValue )]"
         alwaystransparent = yes
-        visible = "[Not( Story.MakeScope.Var('hidden_by_title_filter').IsSet )]"
+        visible = "[Not( Story.MakeScope.Var('hidden_by_filter').IsSet )]"
 
         background = {
             using = Background_Area_Solid
@@ -228,6 +228,19 @@ window = {
             }
 
             expand = {}
+
+            button_checkbox_label = {
+                name = "ancestors_tree_hide_repeats_checkbox"
+                onclick = "[GetScriptedGui('ancestors_tree_toggle_hide_repeats').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+
+                blockoverride "checkbox" {
+                    checked = "[GetPlayer.MakeScope.Var('ancestors_tree_hide_repeats').IsSet]"
+                }
+
+                blockoverride "text" {
+                    text = "ANCESTORS_TREE_HIDE_REPEATS"
+                }
+            }
 
             button_checkbox_label = {
                 name = "ancestors_tree_titled_only_checkbox"

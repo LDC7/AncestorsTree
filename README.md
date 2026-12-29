@@ -11,7 +11,7 @@ How far back can you trace your ruler's family? Ancestors Tree adds an interacti
 - Open an upward ancestor tree for any character from Family → Parents.
 - Start with up to three generations and reveal one more at a time.
 - Drag to pan, scroll to zoom, use Recenter to return to the starting character, or click a portrait to open that character.
-- Mark repeated ancestors and expand their parents at the first occurrence only.
+- Mark repeated ancestors, expand their parents at the first occurrence only, and optionally hide the repeats.
 - Filter by current titles for living ancestors and titles at death for deceased ancestors.
 - Keep the selected character and connections through hidden ancestors visible when filtering.
 - Set a minimum rank from barony through hegemony.
