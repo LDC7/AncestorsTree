@@ -1,0 +1,25 @@
+# Ancestors Tree
+
+[Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3863926801)
+
+## Description
+
+How far back can you trace your ruler's family? Ancestors Tree adds an interactive family tree to Crusader Kings III. Open it from the Parents section of any character's Family tab to follow both sides of their ancestry, from their parents and grandparents to the oldest ancestors the game knows about.
+
+## Features
+
+- Open an upward ancestor tree for any character from Family → Parents.
+- Start with up to three generations and reveal one more at a time.
+- Drag to pan, scroll to zoom, use Recenter to return to the starting character, or click a portrait to open that character.
+- Mark repeated ancestors and expand their parents at the first occurrence only.
+- Filter by current titles for living ancestors and titles at death for deceased ancestors.
+- Keep the selected character and connections through hidden ancestors visible when filtering.
+- Set a minimum rank from barony through hegemony.
+
+## Compatibility
+
+The mod replaces the character window file. Mods that also replace this file may cause conflicts.
+
+## Languages
+
+English, French, German, Japanese, Korean, Polish, Russian, Simplified Chinese, and Spanish.
