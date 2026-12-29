@@ -2,8 +2,9 @@
 {
     type ancestors_tree_card = widget {
         size = { 146 106 }
+        widgetanchor = top|hcenter
         datacontext = "[Scope.Story]"
-        position = "[AncestorsTreePoint( Subtract_CFixedPoint( Story.MakeScope.Var('x').GetValue, '(CFixedPoint)73' ), Story.MakeScope.Var('y').GetValue )]"
+        position = "[AncestorsTreePoint( Story.MakeScope.Var('x').GetValue, Story.MakeScope.Var('y').GetValue )]"
         alwaystransparent = yes
         visible = "[Not( Story.MakeScope.Var('hidden_by_filter').IsSet )]"
 
@@ -50,6 +51,8 @@
         }
     }
 
+    # Bounds extend 24 px horizontally and 10 px vertically past the link.
+    # The elbow lies halfway across the 26 px gap between cards.
     type ancestors_tree_link = widget {
         datacontext = "[Scope.Story]"
         size = "[AncestorsTreePoint( Add_CFixedPoint( Story.MakeScope.Var('link_span').GetValue, '(CFixedPoint)48' ), Add_CFixedPoint( Story.MakeScope.Var('link_tail_height').GetValue, '(CFixedPoint)32' ) )]"

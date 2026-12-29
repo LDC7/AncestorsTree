@@ -8,6 +8,7 @@ macro = {
     replace_with = "GetScriptedGui('ancestors_tree_close').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )"
 }
 
+# Stroke multipliers start at county (2), kingdom (4) and empire (5).
 # Keep the stroke legible at low zoom and scale it by the highest rank in the branch.
 macro = {
     definition = "AncestorsTreeStrokeWidth(TIER)"

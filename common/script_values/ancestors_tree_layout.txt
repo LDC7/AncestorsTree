@@ -1,0 +1,23 @@
+﻿# Keep the GUI's fixed dimensions in sync with tools/check_mod.py.
+ancestors_tree_card_width = 146
+ancestors_tree_card_height = 106
+ancestors_tree_column_gap = 12
+ancestors_tree_row_gap = 26
+ancestors_tree_link_padding = 24
+
+ancestors_tree_column_step = {
+    value = ancestors_tree_card_width
+    add = ancestors_tree_column_gap
+}
+
+ancestors_tree_row_step = {
+    value = ancestors_tree_card_height
+    add = ancestors_tree_row_gap
+}
+
+# Each vertical stroke crosses the midpoint by one pixel.
+ancestors_tree_link_half = {
+    value = ancestors_tree_row_gap
+    divide = 2
+    add = 1
+}

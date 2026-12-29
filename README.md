@@ -27,3 +27,21 @@ The mod replaces the character window file. Mods that also replace this file may
 ## Languages
 
 English, French, German, Japanese, Korean, Polish, Russian, Simplified Chinese, and Spanish.
+
+## Checking a game update
+
+Run the checks from the repository root with Python 3.9 or newer. Point `CK3_GAME` at the installed game's `game` directory, or pass that path with `--game`.
+
+```sh
+export CK3_GAME="/path/to/Crusader Kings III/game"
+python3 tools/check_mod.py
+```
+
+The check compares the shipped character window with the base window plus the Parents button. It also checks the rank menu, scripted actions, stroke thresholds and GUI dimensions against the layout values in `common/script_values/ancestors_tree_layout.txt`.
+
+After a game update, review any local window edits first. The following command replaces the mod's entire window file. It stops if the base window has no unique empty button slot directly after the Parents header.
+
+```sh
+python3 tools/check_mod.py --write-window
+git diff -- gui/window_character.gui
+```

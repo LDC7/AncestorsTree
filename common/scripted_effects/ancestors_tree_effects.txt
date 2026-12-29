@@ -5,15 +5,13 @@ ancestors_tree_open_effect = {
         limit = { NOT = { has_variable = ancestors_tree_minimum_title_tier } }
         set_variable = { name = ancestors_tree_minimum_title_tier value = tier_barony }
     }
-    if = {
-        limit = { NOT = { has_variable_list = ancestors_tree_title_tiers } }
-        add_to_variable_list = { name = ancestors_tree_title_tiers target = flag:barony }
-        add_to_variable_list = { name = ancestors_tree_title_tiers target = flag:county }
-        add_to_variable_list = { name = ancestors_tree_title_tiers target = flag:duchy }
-        add_to_variable_list = { name = ancestors_tree_title_tiers target = flag:kingdom }
-        add_to_variable_list = { name = ancestors_tree_title_tiers target = flag:empire }
-        add_to_variable_list = { name = ancestors_tree_title_tiers target = flag:hegemony }
-    }
+    # Close clears the old options, including lists from earlier versions.
+    add_to_variable_list = { name = ancestors_tree_title_tiers target = flag:barony }
+    add_to_variable_list = { name = ancestors_tree_title_tiers target = flag:county }
+    add_to_variable_list = { name = ancestors_tree_title_tiers target = flag:duchy }
+    add_to_variable_list = { name = ancestors_tree_title_tiers target = flag:kingdom }
+    add_to_variable_list = { name = ancestors_tree_title_tiers target = flag:empire }
+    add_to_variable_list = { name = ancestors_tree_title_tiers target = flag:hegemony }
     set_variable = { name = ancestors_tree_depth value = 0 }
     set_variable = { name = ancestors_tree_order value = 0 }
 
@@ -33,6 +31,7 @@ ancestors_tree_open_effect = {
 }
 
 ancestors_tree_close_effect = {
+    clear_variable_list = ancestors_tree_title_tiers
     clear_variable_list = ancestors_tree_view
     clear_variable_list = ancestors_tree_visible_cards
     clear_variable_list = ancestors_tree_visible_links
@@ -242,7 +241,7 @@ ancestors_tree_layout_effect = {
                 if = { limit = { exists = var:mother_node } add = var:mother_node.var:width }
                 if = {
                     limit = { NOT = { has_variable = hidden_by_filter } }
-                    min = 158
+                    min = ancestors_tree_column_step
                 }
             }
         }
@@ -283,7 +282,7 @@ ancestors_tree_layout_effect = {
         set_variable = { name = left value = 0 }
         set_variable = {
             name = canvas_height
-            value = { value = prev.var:ancestors_tree_depth multiply = 132 add = 106 }
+            value = { value = prev.var:ancestors_tree_depth multiply = ancestors_tree_row_step add = ancestors_tree_card_height }
         }
     }
 
@@ -315,7 +314,7 @@ ancestors_tree_layout_effect = {
         # Children are laid out before their parents contribute to the shared stroke.
         set_variable = { name = shared_link_color_priority value = 0 }
         set_variable = { name = x value = { value = var:left add = { value = var:width divide = 2 } } }
-        set_variable = { name = y value = { value = prev.var:ancestors_tree_depth subtract = var:depth multiply = 132 } }
+        set_variable = { name = y value = { value = prev.var:ancestors_tree_depth subtract = var:depth multiply = ancestors_tree_row_step } }
 
         if = {
             limit = { exists = var:child_node }
@@ -330,21 +329,21 @@ ancestors_tree_layout_effect = {
             }
             set_variable = {
                 name = link_left
-                value = { value = var:x max = var:child_node.var:x subtract = 24 }
+                value = { value = var:x max = var:child_node.var:x subtract = ancestors_tree_link_padding }
             }
             set_variable = { name = link_start value = { value = var:x subtract = var:link_left } }
             set_variable = { name = link_end value = { value = var:child_node.var:x subtract = var:link_left } }
             set_variable = {
                 name = link_tail_height
                 value = {
-                    value = 14
+                    value = ancestors_tree_link_half
                     # Continue to the bottom of an omitted card to join its outgoing line.
-                    if = { limit = { var:child_node = { has_variable = hidden_by_filter } } add = 106 }
+                    if = { limit = { var:child_node = { has_variable = hidden_by_filter } } add = ancestors_tree_card_height }
                 }
             }
             set_variable = {
                 name = link_span
-                value = { value = var:x min = var:child_node.var:x subtract = var:link_left subtract = 24 }
+                value = { value = var:x min = var:child_node.var:x subtract = var:link_left subtract = ancestors_tree_link_padding }
             }
         }
 
