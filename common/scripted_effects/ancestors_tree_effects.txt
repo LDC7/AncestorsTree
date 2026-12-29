@@ -136,6 +136,42 @@ ancestors_tree_set_minimum_title_tier_effect = {
     }
 }
 
+# A link is stored on the ancestor it connects to a child in the tree.
+ancestors_tree_set_link_color_priority_effect = {
+    if = {
+        limit = {
+            OR = {
+                var:person = { is_lowborn = yes }
+                var:child_node.var:person = { is_lowborn = yes }
+            }
+        }
+        set_variable = { name = link_color_priority value = 0 }
+    }
+    else_if = {
+        limit = {
+            exists = scope:ancestors_tree_link_subject.house
+            exists = var:person.house
+            exists = var:child_node.var:person.house
+            var:person.house = scope:ancestors_tree_link_subject.house
+            var:child_node.var:person.house = scope:ancestors_tree_link_subject.house
+        }
+        set_variable = { name = link_color_priority value = 3 }
+    }
+    else_if = {
+        limit = {
+            exists = scope:ancestors_tree_link_subject.dynasty
+            exists = var:person.dynasty
+            exists = var:child_node.var:person.dynasty
+            var:person.dynasty = scope:ancestors_tree_link_subject.dynasty
+            var:child_node.var:person.dynasty = scope:ancestors_tree_link_subject.dynasty
+        }
+        set_variable = { name = link_color_priority value = 2 }
+    }
+    else = {
+        set_variable = { name = link_color_priority value = 1 }
+    }
+}
+
 ancestors_tree_layout_effect = {
     if = {
         limit = { has_variable = ancestors_tree_titled_only }
@@ -196,6 +232,7 @@ ancestors_tree_layout_effect = {
     # Anchor the canvas by its bottom center so the subject stays in place
     # as the tree grows to the left, right and up.
     var:ancestors_tree_root = {
+        var:person = { save_temporary_scope_as = ancestors_tree_link_subject }
         set_variable = { name = left value = 0 }
         set_variable = {
             name = canvas_height
@@ -208,6 +245,8 @@ ancestors_tree_layout_effect = {
         order_by = { value = var:order multiply = -1 }
         max = var:ancestors_tree_order
         check_range_bounds = no
+        # Children are laid out before their parents contribute to the shared stroke.
+        set_variable = { name = shared_link_color_priority value = 0 }
         set_variable = { name = x value = { value = var:left add = { value = var:width divide = 2 } } }
         set_variable = { name = y value = { value = prev.var:ancestors_tree_depth subtract = var:depth multiply = 132 } }
 
@@ -215,6 +254,16 @@ ancestors_tree_layout_effect = {
             limit = {
                 exists = var:child_node
                 var:width > 0
+            }
+            ancestors_tree_set_link_color_priority_effect = yes
+            var:child_node = {
+                set_variable = {
+                    name = shared_link_color_priority
+                    value = {
+                        value = var:shared_link_color_priority
+                        min = prev.var:link_color_priority
+                    }
+                }
             }
             set_variable = {
                 name = link_left

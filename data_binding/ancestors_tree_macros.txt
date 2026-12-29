@@ -13,3 +13,8 @@ macro = {
     definition = "AncestorsTreeStrokeWidth"
     replace_with = "Max_float( '(float)2.5', Multiply_float( '(float)1.5', GetInvParentScale( PdxGuiWidget.Self ) ) )"
 }
+
+macro = {
+    definition = "AncestorsTreeLinkTint(PRIORITY)"
+    replace_with = "Select_CVector4f( EqualTo_CFixedPoint( PRIORITY, '(CFixedPoint)0' ), FloatToCVector4f( '(float)0.57', '(float)0.57', '(float)0.57', '(float)1' ), Select_CVector4f( EqualTo_CFixedPoint( PRIORITY, '(CFixedPoint)3' ), FloatToCVector4f( '(float)0.92', '(float)0.57', '(float)0.26', '(float)1' ), Select_CVector4f( EqualTo_CFixedPoint( PRIORITY, '(CFixedPoint)2' ), FloatToCVector4f( '(float)0.78', '(float)0.57', '(float)0.36', '(float)1' ), FloatToCVector4f( '(float)0.66', '(float)0.57', '(float)0.44', '(float)1' ) ) ) )"
+}

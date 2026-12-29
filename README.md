@@ -15,6 +15,7 @@ How far back can you trace your ruler's family? Ancestors Tree adds an interacti
 - Filter by current titles for living ancestors and titles at death for deceased ancestors.
 - Keep the selected character and connections through hidden ancestors visible when filtering.
 - Set a minimum rank from barony through hegemony.
+- Highlight links within the selected character's dynasty in amber and house in orange. Links involving lowborn characters are gray.
 
 ## Compatibility
 

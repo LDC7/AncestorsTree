@@ -78,6 +78,10 @@
             widgetanchor = top|hcenter
             position = "[AncestorsTreePoint( Story.MakeScope.Var('link_end').GetValue, '(CFixedPoint)22' )]"
             size = "[FloatToCVector2f( AncestorsTreeStrokeWidth, FixedPointToFloat( Story.MakeScope.Var('link_tail_height').GetValue ) )]"
+
+            blockoverride "stroke_tint" {
+                tintcolor = "[AncestorsTreeLinkTint( Story.MakeScope.Var('child_node').Story.MakeScope.Var('shared_link_color_priority').GetValue )]"
+            }
         }
     }
 
@@ -105,7 +109,9 @@ template AncestorsTreeStroke {
 
     background = {
         texture = "gfx/interface/colors/white.dds"
-        tintcolor = { 0.66 0.57 0.44 1 }
+        block "stroke_tint" {
+            tintcolor = "[AncestorsTreeLinkTint( Story.MakeScope.Var('link_color_priority').GetValue )]"
+        }
     }
 }
 
