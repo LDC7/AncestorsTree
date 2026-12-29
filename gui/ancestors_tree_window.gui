@@ -46,6 +46,7 @@
             visible = "[Story.MakeScope.Var('duplicate').IsSet]"
             using = Font_Size_Small
             fontsize = 10
+            fontsize_min = 9
             text = "ANCESTORS_TREE_REPEAT_MARK"
             tooltip = "ANCESTORS_TREE_REPEAT_TOOLTIP"
         }

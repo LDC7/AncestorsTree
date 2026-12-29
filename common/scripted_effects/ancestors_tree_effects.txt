@@ -43,9 +43,6 @@ ancestors_tree_close_effect = {
     clear_variable_map = ancestors_tree_seen
     remove_variable = ancestors_tree_titled_only
     remove_variable = ancestors_tree_hide_repeats
-    # Discard any title history cache left by the earlier filter.
-    clear_variable_map = ancestors_tree_past_title_holders
-    remove_variable = ancestors_tree_title_history_indexed
     remove_variable = ancestors_tree_root
     remove_variable = ancestors_tree_depth
     remove_variable = ancestors_tree_order
