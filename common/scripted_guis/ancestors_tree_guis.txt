@@ -15,6 +15,7 @@ ancestors_tree_refresh = {
     }
 
     effect = {
+        set_local_variable = { name = ancestors_tree_refresh_colors value = 1 }
         ancestors_tree_layout_effect = yes
     }
 }

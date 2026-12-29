@@ -34,6 +34,8 @@ ancestors_tree_open_effect = {
 
 ancestors_tree_close_effect = {
     clear_variable_list = ancestors_tree_view
+    clear_variable_list = ancestors_tree_visible_cards
+    clear_variable_list = ancestors_tree_visible_links
     every_in_list = {
         variable = ancestors_tree_nodes
         end_story = yes
@@ -59,6 +61,10 @@ ancestors_tree_make_node_effect = {
         set_variable = { name = person value = $PERSON$ }
         set_variable = { name = depth value = prev.var:ancestors_tree_depth }
         set_variable = { name = order value = prev.var:ancestors_tree_order }
+        if = {
+            limit = { var:depth > 0 }
+            set_variable = { name = child_node value = scope:ancestors_tree_child }
+        }
     }
     change_variable = { name = ancestors_tree_order add = 1 }
     add_to_variable_list = { name = ancestors_tree_nodes target = scope:ancestors_tree_new_node }
@@ -170,6 +176,9 @@ ancestors_tree_set_link_color_priority_effect = {
 }
 
 ancestors_tree_layout_effect = {
+    var:ancestors_tree_root.var:person = { save_temporary_scope_as = ancestors_tree_link_subject }
+    clear_variable_list = ancestors_tree_visible_cards
+    clear_variable_list = ancestors_tree_visible_links
     if = {
         limit = { has_variable = ancestors_tree_titled_only }
         set_local_variable = { name = minimum_title_tier value = var:ancestors_tree_minimum_title_tier }
@@ -182,6 +191,18 @@ ancestors_tree_layout_effect = {
         order_by = var:order
         max = var:ancestors_tree_order
         check_range_bounds = no
+
+        # A link's own color depends on kinship, not on the current filters.
+        if = {
+            limit = {
+                exists = var:child_node
+                OR = {
+                    has_local_variable = ancestors_tree_refresh_colors
+                    NOT = { has_variable = link_color_priority }
+                }
+            }
+            ancestors_tree_set_link_color_priority_effect = yes
+        }
 
         if = {
             limit = {
@@ -207,6 +228,7 @@ ancestors_tree_layout_effect = {
                 }
             }
             set_variable = hidden_by_filter
+            set_local_variable = { name = ancestors_tree_has_hidden_nodes value = 1 }
         }
         else = {
             remove_variable = hidden_by_filter
@@ -258,7 +280,6 @@ ancestors_tree_layout_effect = {
     # Anchor the canvas by its bottom center so the subject stays in place
     # as the tree grows to the left, right and up.
     var:ancestors_tree_root = {
-        var:person = { save_temporary_scope_as = ancestors_tree_link_subject }
         set_variable = { name = left value = 0 }
         set_variable = {
             name = canvas_height
@@ -271,17 +292,33 @@ ancestors_tree_layout_effect = {
         order_by = { value = var:order multiply = -1 }
         max = var:ancestors_tree_order
         check_range_bounds = no
+        limit = { var:width > 0 }
+
+        # Reuse the full model unless pruning actually removed a card.
+        # A hidden intermediate node still needs a link to its child.
+        if = {
+            limit = { has_local_variable = ancestors_tree_has_hidden_nodes }
+            if = {
+                limit = { NOT = { has_variable = hidden_by_filter } }
+                story_owner = {
+                    add_to_variable_list = { name = ancestors_tree_visible_cards target = prev }
+                }
+            }
+            if = {
+                limit = { exists = var:child_node }
+                story_owner = {
+                    add_to_variable_list = { name = ancestors_tree_visible_links target = prev }
+                }
+            }
+        }
+
         # Children are laid out before their parents contribute to the shared stroke.
         set_variable = { name = shared_link_color_priority value = 0 }
         set_variable = { name = x value = { value = var:left add = { value = var:width divide = 2 } } }
         set_variable = { name = y value = { value = prev.var:ancestors_tree_depth subtract = var:depth multiply = 132 } }
 
         if = {
-            limit = {
-                exists = var:child_node
-                var:width > 0
-            }
-            ancestors_tree_set_link_color_priority_effect = yes
+            limit = { exists = var:child_node }
             var:child_node = {
                 set_variable = {
                     name = shared_link_color_priority
@@ -310,16 +347,11 @@ ancestors_tree_layout_effect = {
                 value = { value = var:x min = var:child_node.var:x subtract = var:link_left subtract = 24 }
             }
         }
-        else = {
-            remove_variable = link_span
-        }
 
         var:father_node ?= {
-            set_variable = { name = child_node value = prev }
             set_variable = { name = left value = prev.var:left }
         }
         var:mother_node ?= {
-            set_variable = { name = child_node value = prev }
             set_variable = {
                 name = left
                 value = {

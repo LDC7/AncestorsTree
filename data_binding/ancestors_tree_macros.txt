@@ -18,3 +18,10 @@ macro = {
     definition = "AncestorsTreeLinkTint(PRIORITY)"
     replace_with = "Select_CVector4f( EqualTo_CFixedPoint( PRIORITY, '(CFixedPoint)0' ), FloatToCVector4f( '(float)0.57', '(float)0.57', '(float)0.57', '(float)1' ), Select_CVector4f( EqualTo_CFixedPoint( PRIORITY, '(CFixedPoint)3' ), FloatToCVector4f( '(float)0.92', '(float)0.57', '(float)0.26', '(float)1' ), Select_CVector4f( EqualTo_CFixedPoint( PRIORITY, '(CFixedPoint)2' ), FloatToCVector4f( '(float)0.78', '(float)0.57', '(float)0.36', '(float)1' ), FloatToCVector4f( '(float)0.66', '(float)0.57', '(float)0.44', '(float)1' ) ) ) )"
 }
+
+# The root card always survives filtering. Its presence marks a filtered
+# model even if there are no links. Older saves only have the full list.
+macro = {
+    definition = "AncestorsTreeModel(LIST)"
+    replace_with = "GetPlayer.MakeScope.GetList( Select_CString( DataModelHasItems( GetPlayer.MakeScope.GetList('ancestors_tree_visible_cards') ), LIST, 'ancestors_tree_nodes' ) )"
+}

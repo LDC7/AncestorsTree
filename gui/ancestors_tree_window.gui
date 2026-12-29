@@ -114,6 +114,20 @@ template AncestorsTreeStroke {
     }
 }
 
+# Recreate the zoom area to reset both pan and zoom. Keep the model empty
+# briefly so the old area is discarded even when reopening the same root.
+template AncestorsTreeCameraReset {
+    datamodel = "[DataModelSkipFirst( GetPlayer.MakeScope.GetList('ancestors_tree_view'), Select_int32( GetVariableSystem.Exists('ancestors_tree_reset_camera'), '(int32)1', '(int32)0' ) )]"
+    datamodel_reuse_widgets = no
+
+    state = {
+        name = "reset_ancestors_tree_camera"
+        trigger_when = "[GetVariableSystem.Exists('ancestors_tree_reset_camera')]"
+        delay = 0.15
+        on_finish = "[GetVariableSystem.Clear('ancestors_tree_reset_camera')]"
+    }
+}
+
 window = {
     name = "ancestors_tree_window"
     layer = top
@@ -162,17 +176,7 @@ window = {
             layoutpolicy_horizontal = expanding
             layoutpolicy_vertical = expanding
 
-            # While the window is visible, give the GUI time to discard the
-            # old zoom area before showing a fresh one for the same root.
-            datamodel = "[DataModelSkipFirst( GetPlayer.MakeScope.GetList('ancestors_tree_view'), Select_int32( GetVariableSystem.Exists('ancestors_tree_reset_camera'), '(int32)1', '(int32)0' ) )]"
-            datamodel_reuse_widgets = no
-
-            state = {
-                name = "reset_ancestors_tree_camera"
-                trigger_when = "[GetVariableSystem.Exists('ancestors_tree_reset_camera')]"
-                delay = 0.15
-                on_finish = "[GetVariableSystem.Clear('ancestors_tree_reset_camera')]"
-            }
+            using = AncestorsTreeCameraReset
 
             item = {
                 zoomarea = {
@@ -213,7 +217,7 @@ window = {
                                 widget = {
                                     size = { 100% 100% }
                                     alwaystransparent = yes
-                                    datamodel = "[GetPlayer.MakeScope.GetList('ancestors_tree_nodes')]"
+                                    datamodel = "[AncestorsTreeModel( 'ancestors_tree_visible_links' )]"
 
                                     item = {
                                         ancestors_tree_link = {}
@@ -223,7 +227,7 @@ window = {
                                 widget = {
                                     size = { 100% 100% }
                                     alwaystransparent = yes
-                                    datamodel = "[GetPlayer.MakeScope.GetList('ancestors_tree_nodes')]"
+                                    datamodel = "[AncestorsTreeModel( 'ancestors_tree_visible_cards' )]"
 
                                     item = {
                                         ancestors_tree_card = {}
