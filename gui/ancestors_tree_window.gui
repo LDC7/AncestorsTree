@@ -24,8 +24,6 @@
             datacontext = "[Story.MakeScope.Var('person').Char]"
 
             blockoverride "portrait_button" {
-                onclick = "[GetVariableSystem.Clear('ancestors_tree_open')]"
-                onclick = "[GetVariableSystem.Clear('ancestors_tree_reset_camera')]"
                 onclick = "[AncestorsTreeClose]"
             }
         }
@@ -102,7 +100,6 @@
         onclick = "[GetScriptedGui('ancestors_tree_open').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'ancestors_tree_subject', CharacterWindow.GetCharacter.MakeScope ).End )]"
         onclick = "[GetVariableSystem.Clear('ancestors_tree_title_tier_menu')]"
         onclick = "[GetVariableSystem.Set('ancestors_tree_reset_camera', 'yes')]"
-        onclick = "[GetVariableSystem.Set('ancestors_tree_open', 'yes')]"
     }
 }
 
@@ -123,9 +120,16 @@ window = {
     size = { 96% 94% }
     parentanchor = center
     movable = no
-    visible = "[And( GetVariableSystem.Exists('ancestors_tree_open'), GetPlayer.MakeScope.Var('ancestors_tree_root').IsSet )]"
+    # The saved tree also determines visibility after loading a game.
+    visible = "[And( GetPlayer.IsValid, GetPlayer.MakeScope.Var('ancestors_tree_root').IsSet )]"
     using = Window_Background
     using = Animation_ShowHide_Standard
+
+    state = {
+        name = _hide
+        on_start = "[GetVariableSystem.Clear('ancestors_tree_reset_camera')]"
+        on_start = "[GetVariableSystem.Clear('ancestors_tree_title_tier_menu')]"
+    }
 
     vbox = {
         using = Window_Margins
@@ -133,14 +137,23 @@ window = {
         header_pattern = {
             layoutpolicy_horizontal = expanding
 
+            button_standard = {
+                name = "ancestors_tree_refresh_button"
+                parentanchor = left|vcenter
+                position = { 14 0 }
+                size = { 150 32 }
+                text = "ANCESTORS_TREE_REFRESH"
+                tooltip = "ANCESTORS_TREE_REFRESH_TOOLTIP"
+                onclick = "[GetVariableSystem.Clear('ancestors_tree_title_tier_menu')]"
+                onclick = "[GetScriptedGui('ancestors_tree_refresh').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+            }
+
             blockoverride "header_text" {
                 datacontext = "[GetPlayer.MakeScope.Var('ancestors_tree_root').Story.MakeScope.Var('person').Char]"
                 text = "ANCESTORS_TREE_TITLE"
             }
 
             blockoverride "button_close" {
-                onclick = "[GetVariableSystem.Clear('ancestors_tree_open')]"
-                onclick = "[GetVariableSystem.Clear('ancestors_tree_reset_camera')]"
                 onclick = "[AncestorsTreeClose]"
             }
         }

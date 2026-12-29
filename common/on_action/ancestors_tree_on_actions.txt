@@ -1,0 +1,14 @@
+﻿on_player_character_change = {
+    on_actions = { ancestors_tree_cleanup_previous_player }
+}
+
+ancestors_tree_cleanup_previous_player = {
+    effect = {
+        scope:previous_player_character ?= {
+            if = {
+                limit = { has_variable = ancestors_tree_depth }
+                ancestors_tree_close_effect = yes
+            }
+        }
+    }
+}

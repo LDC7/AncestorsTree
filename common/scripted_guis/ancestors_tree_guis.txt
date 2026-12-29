@@ -7,6 +7,18 @@
     }
 }
 
+ancestors_tree_refresh = {
+    scope = character
+
+    is_valid = {
+        exists = var:ancestors_tree_root
+    }
+
+    effect = {
+        ancestors_tree_layout_effect = yes
+    }
+}
+
 ancestors_tree_extend = {
     scope = character
 
