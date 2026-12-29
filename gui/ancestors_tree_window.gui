@@ -53,7 +53,7 @@
 
     type ancestors_tree_link = widget {
         datacontext = "[Scope.Story]"
-        size = "[AncestorsTreePoint( Add_CFixedPoint( Story.MakeScope.Var('link_span').GetValue, '(CFixedPoint)20' ), Add_CFixedPoint( Story.MakeScope.Var('link_tail_height').GetValue, '(CFixedPoint)32' ) )]"
+        size = "[AncestorsTreePoint( Add_CFixedPoint( Story.MakeScope.Var('link_span').GetValue, '(CFixedPoint)48' ), Add_CFixedPoint( Story.MakeScope.Var('link_tail_height').GetValue, '(CFixedPoint)32' ) )]"
         position = "[AncestorsTreePoint( Story.MakeScope.Var('link_left').GetValue, Add_CFixedPoint( Story.MakeScope.Var('y').GetValue, '(CFixedPoint)96' ) )]"
         alwaystransparent = yes
         visible = "[And( Story.MakeScope.Var('link_span').IsSet, GreaterThan_CFixedPoint( Story.MakeScope.Var('width').GetValue, '(CFixedPoint)0' ) )]"
@@ -62,14 +62,15 @@
             using = AncestorsTreeStroke
             widgetanchor = top|hcenter
             position = "[AncestorsTreePoint( Story.MakeScope.Var('link_start').GetValue, '(CFixedPoint)10' )]"
-            size = "[FloatToCVector2f( AncestorsTreeStrokeWidth, '(float)14' )]"
+            size = "[FloatToCVector2f( AncestorsTreeStrokeWidth( Story.MakeScope.Var('branch_title_tier').GetValue ), '(float)14' )]"
         }
 
         widget = {
             using = AncestorsTreeStroke
-            widgetanchor = left|vcenter
-            position = { 10 23 }
-            size = "[FloatToCVector2f( FixedPointToFloat( Story.MakeScope.Var('link_span').GetValue ), AncestorsTreeStrokeWidth )]"
+            widgetanchor = center
+            # Extend past both centers by half the stroke width to fill the corners.
+            position = "[AncestorsTreePoint( Add_CFixedPoint( '(CFixedPoint)24', Divide_CFixedPoint( Story.MakeScope.Var('link_span').GetValue, '(CFixedPoint)2' ) ), '(CFixedPoint)23' )]"
+            size = "[FloatToCVector2f( Add_float( FixedPointToFloat( Story.MakeScope.Var('link_span').GetValue ), AncestorsTreeStrokeWidth( Story.MakeScope.Var('branch_title_tier').GetValue ) ), AncestorsTreeStrokeWidth( Story.MakeScope.Var('branch_title_tier').GetValue ) )]"
             visible = "[GreaterThan_CFixedPoint( Story.MakeScope.Var('link_span').GetValue, '(CFixedPoint)0' )]"
         }
 
@@ -77,7 +78,7 @@
             using = AncestorsTreeStroke
             widgetanchor = top|hcenter
             position = "[AncestorsTreePoint( Story.MakeScope.Var('link_end').GetValue, '(CFixedPoint)22' )]"
-            size = "[FloatToCVector2f( AncestorsTreeStrokeWidth, FixedPointToFloat( Story.MakeScope.Var('link_tail_height').GetValue ) )]"
+            size = "[FloatToCVector2f( AncestorsTreeStrokeWidth( Story.MakeScope.Var('child_node').Story.MakeScope.Var('parent_branch_title_tier').GetValue ), FixedPointToFloat( Story.MakeScope.Var('link_tail_height').GetValue ) )]"
 
             blockoverride "stroke_tint" {
                 tintcolor = "[AncestorsTreeLinkTint( Story.MakeScope.Var('child_node').Story.MakeScope.Var('shared_link_color_priority').GetValue )]"

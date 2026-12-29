@@ -227,6 +227,35 @@ ancestors_tree_layout_effect = {
                 }
             }
         }
+
+        # Each parent branch already contains the highest rank of its visible ancestors.
+        set_variable = {
+            name = parent_branch_title_tier
+            value = {
+                value = tier_unlanded
+                if = {
+                    limit = { exists = var:father_node }
+                    min = var:father_node.var:branch_title_tier
+                }
+                if = {
+                    limit = { exists = var:mother_node }
+                    min = var:mother_node.var:branch_title_tier
+                }
+            }
+        }
+        set_variable = {
+            name = branch_title_tier
+            value = {
+                value = var:parent_branch_title_tier
+                if = {
+                    limit = {
+                        var:depth > 0
+                        NOT = { has_variable = hidden_by_filter }
+                    }
+                    min = var:person.highest_held_title_tier
+                }
+            }
+        }
     }
 
     # Anchor the canvas by its bottom center so the subject stays in place
@@ -267,7 +296,7 @@ ancestors_tree_layout_effect = {
             }
             set_variable = {
                 name = link_left
-                value = { value = var:x max = var:child_node.var:x subtract = 10 }
+                value = { value = var:x max = var:child_node.var:x subtract = 24 }
             }
             set_variable = { name = link_start value = { value = var:x subtract = var:link_left } }
             set_variable = { name = link_end value = { value = var:child_node.var:x subtract = var:link_left } }
@@ -281,7 +310,7 @@ ancestors_tree_layout_effect = {
             }
             set_variable = {
                 name = link_span
-                value = { value = var:x min = var:child_node.var:x subtract = var:link_left subtract = 10 }
+                value = { value = var:x min = var:child_node.var:x subtract = var:link_left subtract = 24 }
             }
         }
         else = {

@@ -16,6 +16,7 @@ How far back can you trace your ruler's family? Ancestors Tree adds an interacti
 - Keep the selected character and connections through hidden ancestors visible when filtering.
 - Set a minimum rank from barony through hegemony.
 - Highlight links within the selected character's dynasty in amber and house in orange. Links involving lowborn characters are gray.
+- Thicken the path from a titled ancestor to the selected character based on the highest rank visible in that branch.
 
 ## Compatibility
 

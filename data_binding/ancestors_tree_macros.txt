@@ -8,10 +8,10 @@ macro = {
     replace_with = "GetScriptedGui('ancestors_tree_close').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )"
 }
 
-# Keep the connecting strokes visible when the zoom scales the cards down.
+# Keep the stroke legible at low zoom and scale it by the highest rank in the branch.
 macro = {
-    definition = "AncestorsTreeStrokeWidth"
-    replace_with = "Max_float( '(float)2.5', Multiply_float( '(float)1.5', GetInvParentScale( PdxGuiWidget.Self ) ) )"
+    definition = "AncestorsTreeStrokeWidth(TIER)"
+    replace_with = "Multiply_float( Max_float( '(float)2.5', Multiply_float( '(float)1.5', GetInvParentScale( PdxGuiWidget.Self ) ) ), Select_float( LessThan_CFixedPoint( TIER, '(CFixedPoint)2' ), '(float)1', Select_float( LessThan_CFixedPoint( TIER, '(CFixedPoint)4' ), '(float)1.5', Select_float( LessThan_CFixedPoint( TIER, '(CFixedPoint)5' ), '(float)2.1', '(float)2.8' ) ) ) )"
 }
 
 macro = {
